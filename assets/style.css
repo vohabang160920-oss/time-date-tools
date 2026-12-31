@@ -261,3 +261,5 @@ html[data-theme=dark] input,html[data-theme=dark] select,html[data-theme=dark] t
 html[data-theme=dark] .content p,html[data-theme=dark] .content ul,html[data-theme=dark] .prose p,html[data-theme=dark] .prose li{color:#cbd8e6}
 :focus-visible{outline:3px solid #38bdf8;outline-offset:3px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* Professional SEO refresh */ .brand-mark{box-shadow:0 10px 25px rgba(26,115,168,.35)} .card h3 a{color:var(--text)} .btn,.card,.panel{border-radius:18px} .hero p{font-size:1.15rem} .section-title{font-size:1.8rem} img{max-width:100%;height:auto}
