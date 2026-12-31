@@ -267,3 +267,7 @@ html[data-theme=dark] .content p,html[data-theme=dark] .content ul,html[data-the
 .brand-logo{width:42px;height:42px;border-radius:12px;object-fit:cover}.hero-image{width:min(88%,560px);height:auto;aspect-ratio:16/7;object-fit:cover;border-radius:22px;margin:18px auto;display:block;box-shadow:0 16px 45px rgba(0,0,0,.16)}
 
 .live-clock{display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap;margin:22px auto;padding:16px 22px;max-width:760px;border-radius:20px;background:var(--surface);box-shadow:var(--shadow)}.live-clock strong{font-size:2rem}
+html[data-theme=dark] .btn-secondary,html[data-theme=dark] button:not(.btn-primary),html[data-theme=dark] .theme-toggle{background:#16263d;color:#e5edf7;border-color:#35506f}
+html[data-theme=dark] .btn-secondary:hover,html[data-theme=dark] button:not(.btn-primary):hover{background:#1e3554;color:#fff}
+html[data-theme=dark] .btn-primary{background:#0284c7;color:#fff}
+html[data-theme=dark] a{color:#7dd3fc}
