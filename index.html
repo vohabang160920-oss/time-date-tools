@@ -14,7 +14,7 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Time & Date Tools - Free Online Calculators & Converters", "url": "https://tdtools.pages.dev/", "description": "Free online time and date tools: convert Unix timestamps, calculate days between dates, convert time zones, find week numbers, and more. Fast, simple, and mobile-friendly.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
 <meta name="google-site-verification" content="OoEg61wMo6n9XB6-_PTi43CauTXOYxTWHTyhT3nHxyM" />
 <meta property="og:image" content="https://tdtools.pages.dev/assets/hero.webp"><meta name="twitter:image" content="https://tdtools.pages.dev/assets/hero.webp">
-</head>
+<link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#1a73a8"></head>
 <body>
   <header class="site-header">
     <div class="container header-inner">
@@ -33,7 +33,7 @@
         <h1>Free Time &amp; Date Tools</h1>
         <p>Simple, fast calculators and converters for everyday time and date questions. Everything runs in your browser &mdash; no sign-up, no downloads.</p>
         <p class="meta">12 free tools &middot; Works on mobile &middot; Results you can copy</p>
-        <img class="hero-image" src="/assets/hero.webp" alt="Free online time and date calculators" width="1600" height="900" fetchpriority="high"><label class="search-box"><span>Search tools</span><input id="tool-search" type="search" placeholder="Try timestamp, age, countdown..." autocomplete="off"></label>
+        <img class="hero-image" src="/assets/hero.webp" alt="Free online time and date calculators" width="1600" height="900" fetchpriority="high"><div class="live-clock"><span>Your local time</span><strong id="live-clock">--:--:--</strong><small id="live-date"></small></div><label class="search-box"><span>Search tools</span><input id="tool-search" type="search" placeholder="Try timestamp, age, countdown..." autocomplete="off"></label>
       </div>
     </section>
 
@@ -140,5 +140,5 @@
     </div>
   </footer>
   <script src="/assets/site.js" defer></script>
-</body>
+<script>setInterval(()=>{const d=new Date();liveClock=document.getElementById("live-clock");if(liveClock){liveClock.textContent=d.toLocaleTimeString();document.getElementById("live-date").textContent=d.toLocaleDateString(undefined,{weekday:"long",year:"numeric",month:"long",day:"numeric"})}},500)</script></body>
 </html>
