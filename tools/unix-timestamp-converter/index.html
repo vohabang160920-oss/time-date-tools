@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unix Timestamp Converter - Epoch to Date &amp; Date to Timestamp</title>
+  <meta name="description" content="Convert Unix timestamps (epoch time) to human-readable dates and convert dates to Unix timestamps. Supports seconds and milliseconds. Free online tool.">
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">T</span><span>Time &amp; Date Tools</span></a>
+      <nav class="nav" aria-label="Primary">
+        <a href="/">Home</a>
+        <a href="/about.html">About</a>
+        <a href="/contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    <div class="tool-layout">
+      <div class="tool-main">
+        <p class="breadcrumb"><a href="/">Home</a> / Unix Timestamp Converter</p>
+        <h1>Unix Timestamp Converter</h1>
+        <p class="lede">Convert a Unix timestamp (epoch time) to a human-readable date, or convert a date and time to a Unix timestamp. Supports seconds and milliseconds.</p>
+
+        <div class="panel">
+          <h2>Timestamp to date</h2>
+          <noscript><div class="noscript">JavaScript is required for this tool to work.</div></noscript>
+          <div class="row">
+            <div class="field">
+              <label for="tsInput">Unix timestamp</label>
+              <input type="text" id="tsInput" inputmode="numeric" placeholder="e.g. 1717200000">
+              <span class="hint">Enter seconds (10 digits) or milliseconds (13 digits).</span>
+            </div>
+            <div class="field">
+              <label for="tsUnit">Unit</label>
+              <select id="tsUnit">
+                <option value="auto" selected>Auto-detect</option>
+                <option value="seconds">Seconds</option>
+                <option value="milliseconds">Milliseconds</option>
+              </select>
+            </div>
+          </div>
+          <div class="actions">
+            <button class="btn btn-primary" id="btnTsToDate" type="button">Convert to date</button>
+            <button class="btn btn-secondary" id="btnNow" type="button">Use current time</button>
+          </div>
+          <div id="tsError" class="error" aria-live="polite"></div>
+          <div class="result-box" aria-live="polite">
+            <div class="result-label">Result</div>
+            <div class="result-grid">
+              <div class="result-item"><div class="k">UTC</div><div class="v" id="outUtc">-</div></div>
+              <div class="result-item"><div class="k">Your local time</div><div class="v" id="outLocal">-</div></div>
+              <div class="result-item"><div class="k">ISO 8601</div><div class="v" id="outIso">-</div></div>
+            </div>
+            <div class="actions" style="margin-top:12px;">
+              <button class="btn btn-secondary btn-small" type="button" data-copy-target="outIso">Copy ISO</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2>Date to timestamp</h2>
+          <div class="row">
+            <div class="field">
+              <label for="dateInput">Date &amp; time</label>
+              <input type="datetime-local" id="dateInput" step="1">
+              <span class="hint">Interpreted as your local time.</span>
+            </div>
+            <div class="field">
+              <label>&nbsp;</label>
+              <button class="btn btn-secondary" id="btnFillNow" type="button" style="width:auto;">Fill current time</button>
+            </div>
+          </div>
+          <div class="actions">
+            <button class="btn btn-primary" id="btnDateToTs" type="button">Convert to timestamp</button>
+          </div>
+          <div id="dateError" class="error" aria-live="polite"></div>
+          <div class="result-box" aria-live="polite">
+            <div class="result-label">Result</div>
+            <div class="result-grid">
+              <div class="result-item"><div class="k">Seconds</div><div class="v" id="outSeconds">-</div></div>
+              <div class="result-item"><div class="k">Milliseconds</div><div class="v" id="outMillis">-</div></div>
+            </div>
+            <div class="actions" style="margin-top:12px;">
+              <button class="btn btn-secondary btn-small" type="button" data-copy-target="outSeconds">Copy seconds</button>
+              <button class="btn btn-secondary btn-small" type="button" data-copy-target="outMillis">Copy milliseconds</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="content">
+          <h2>What is a Unix timestamp?</h2>
+          <p>A Unix timestamp (also called epoch time or POSIX time) is the number of seconds that have passed since January 1, 1970 00:00:00 UTC, not counting leap seconds. It is a common way for computers and APIs to store and exchange dates and times.</p>
+          <p>Some systems use <strong>milliseconds</strong> instead of seconds. Millisecond timestamps are usually 13 digits long (for modern dates), while second timestamps are typically 10 digits.</p>
+
+          <h2>Example</h2>
+          <ul>
+            <li><code>1717200000</code> (seconds) = <strong>2024-06-01 00:00:00 UTC</strong></li>
+            <li><code>1717200000000</code> (milliseconds) = the same moment in time</li>
+          </ul>
+
+          <h2>Frequently asked questions</h2>
+          <div class="faq-item">
+            <h3>Is a Unix timestamp in UTC or local time?</h3>
+            <p>A Unix timestamp represents a single moment in time based on UTC. How it is displayed depends on the time zone you convert it to (UTC or your local time).</p>
+          </div>
+          <div class="faq-item">
+            <h3>How do I know if it's seconds or milliseconds?</h3>
+            <p>For dates around the 2000s–2030s, second timestamps have 10 digits and millisecond timestamps have 13 digits. This tool can auto-detect the unit for you.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Can timestamps be negative?</h3>
+            <p>Yes. Negative timestamps represent dates before January 1, 1970 (UTC).</p>
+          </div>
+        </div>
+        <p class="muted" style="font-size:0.85rem;margin-top:20px;"><strong>Note:</strong> Results are for general information. For critical uses, verify with an official source.</p>
+      </div>
+
+      <aside>
+        <div class="side-card">
+          <h2>Other time &amp; date tools</h2>
+          <ul>
+            <li><a href="/tools/time-zone-converter/">Time Zone Converter</a></li>
+            <li><a href="/tools/utc-to-local-time/">UTC to Local Time Converter</a></li>
+            <li><a href="/tools/days-between-dates/">Days Between Dates Calculator</a></li>
+            <li><a href="/tools/date-calculator/">Date Calculator</a></li>
+            <li><a href="/tools/age-calculator/">Age Calculator</a></li>
+            <li><a href="/tools/week-number-finder/">Week Number Finder</a></li>
+            <li><a href="/tools/countdown-to-date/">Countdown to Date</a></li>
+            <li><a href="/tools/time-duration-calculator/">Time Duration Calculator</a></li>
+          </ul>
+        </div>
+        <div class="ad-slot">Ad space (add your ad code here after approval)</div>
+      </aside>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div><strong>Time &amp; Date Tools</strong><div class="footer-note">Free online calculators and converters.</div></div>
+        <div class="footer-links"><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy Policy</a><a href="/terms.html">Terms</a></div>
+      </div>
+      <div class="footer-note">&copy; 2026 Time &amp; Date Tools.</div>
+    </div>
+  </footer>
+  <script src="/assets/site.js"></script>
+  <script>
+    (function(){
+      const tsInput = $('tsInput');
+      const tsUnit = $('tsUnit');
+      function toDateFromTs() {
+        showError('tsError','');
+        const raw = tsInput.value.trim();
+        if (!raw) { showError('tsError','Please enter a timestamp.'); return; }
+        if (!/^-?\d+$/.test(raw)) { showError('tsError','Please enter a valid integer timestamp.'); return; }
+        const n = Number(raw);
+        let ms = n;
+        const unit = tsUnit.value;
+        if (unit === 'seconds') ms = n * 1000;
+        else if (unit === 'milliseconds') ms = n;
+        else {
+          // auto-detect: 10 digits (or 9) = seconds, 13 = milliseconds
+          ms = Math.abs(raw).length <= 10 ? n * 1000 : n;
+        }
+        const d = new Date(ms);
+        if (isNaN(d.getTime())) { showError('tsError','That timestamp is out of range.'); return; }
+        setText('outUtc', d.toUTCString());
+        setText('outLocal', formatLocalDateTime(d) + ' (local)');
+        setText('outIso', d.toISOString());
+      }
+      function dateToTs() {
+        showError('dateError','');
+        const v = $('dateInput').value;
+        if (!v) { showError('dateError','Please select a date and time.'); return; }
+        const d = new Date(v);
+        if (isNaN(d.getTime())) { showError('dateError','Invalid date/time.'); return; }
+        setText('outSeconds', Math.floor(d.getTime() / 1000));
+        setText('outMillis', d.getTime());
+      }
+      $('btnTsToDate').addEventListener('click', toDateFromTs);
+      $('btnDateToTs').addEventListener('click', dateToTs);
+      $('btnNow').addEventListener('click', function(){
+        const now = Date.now();
+        tsInput.value = Math.floor(now / 1000);
+        tsUnit.value = 'seconds';
+        toDateFromTs();
+      });
+      $('btnFillNow').addEventListener('click', function(){
+        const d = new Date();
+        d.setSeconds(0,0);
+        const v = d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+'T'+pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds());
+        $('dateInput').value = v;
+      });
+      // Init with current time
+      tsInput.value = Math.floor(Date.now()/1000);
+      toDateFromTs();
+      const d = new Date(); d.setMinutes(0,0,0);
+      $('dateInput').value = d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+'T'+pad(d.getHours())+':'+pad(d.getMinutes());
+      dateToTs();
+    })();
+  </script>
+</body>
+</html>

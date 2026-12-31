@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Business Days Calculator - Working Days Between Dates</title>
+  <meta name="description" content="Count business days (working days) between two dates, excluding weekends. Free online business days calculator.">
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">T</span><span>Time &amp; Date Tools</span></a>
+      <nav class="nav" aria-label="Primary">
+        <a href="/">Home</a>
+        <a href="/about.html">About</a>
+        <a href="/contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    <div class="tool-layout">
+      <div class="tool-main">
+        <p class="breadcrumb"><a href="/">Home</a> / Business Days Calculator</p>
+        <h1>Business Days Calculator</h1>
+        <p class="lede">Count the number of business days (working days) between two dates. Weekends are excluded automatically. You can also exclude custom dates.</p>
+
+        <div class="panel">
+          <h2>Calculate business days</h2>
+          <noscript><div class="noscript">JavaScript is required for this tool to work.</div></noscript>
+          <div class="row">
+            <div class="field">
+              <label for="startDate">Start date</label>
+              <input type="date" id="startDate">
+            </div>
+            <div class="field">
+              <label for="endDate">End date</label>
+              <input type="date" id="endDate">
+            </div>
+          </div>
+          <div class="field">
+            <label style="display:flex;gap:8px;align-items:flex-start;font-weight:500;">
+              <input type="checkbox" id="includeEnd" style="width:auto;margin-top:4px;">
+              <span>Include end date in the count</span>
+            </label>
+          </div>
+          <div class="field">
+            <label for="holidays">Extra non-working dates to exclude (optional)</label>
+            <textarea id="holidays" rows="3" placeholder="One date per line, YYYY-MM-DD (e.g. 2026-12-25)"></textarea>
+            <span class="hint">Use this for public holidays or company-specific days off.</span>
+          </div>
+          <div class="actions">
+            <button class="btn btn-primary" id="btnCalc" type="button">Calculate</button>
+            <button class="btn btn-secondary" id="btnToday" type="button">Set end to today</button>
+          </div>
+          <div id="err" class="error" aria-live="polite"></div>
+          <div class="result-box" aria-live="polite">
+            <div class="result-label">Result</div>
+            <div class="result-value" id="outMain">-</div>
+            <div class="result-grid">
+              <div class="result-item"><div class="k">Business days</div><div class="v" id="outBiz">-</div></div>
+              <div class="result-item"><div class="k">Weekend days</div><div class="v" id="outWeekend">-</div></div>
+              <div class="result-item"><div class="k">Excluded custom dates</div><div class="v" id="outHolidays">-</div></div>
+              <div class="result-item"><div class="k">Total calendar days</div><div class="v" id="outTotal">-</div></div>
+            </div>
+            <div class="actions" style="margin-top:12px;">
+              <button class="btn btn-secondary btn-small" type="button" data-copy-target="outMain">Copy result</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="content">
+          <h2>How business days are counted</h2>
+          <p>This calculator counts Monday through Friday as business days and excludes Saturdays and Sundays. You can optionally add specific dates to exclude (such as public holidays). Because public holidays vary by country and company, they are not added automatically.</p>
+
+          <h2>Example</h2>
+          <ul>
+            <li>From <strong>2026-01-01 (Thu)</strong> to <strong>2026-01-10 (Sat)</strong> = <strong>7 business days</strong> (excluding the weekend), when the end date is not included.</li>
+          </ul>
+
+          <h2>Frequently asked questions</h2>
+          <div class="faq-item">
+            <h3>Does this include public holidays?</h3>
+            <p>Not automatically. Public holidays differ by country and region. Add them in the “Extra non-working dates” box to exclude them.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Are weekends always Saturday and Sunday?</h3>
+            <p>In this tool, yes. Some countries use different weekend days, but Saturday/Sunday is the most common convention.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Can I include the end date?</h3>
+            <p>Yes. Check “Include end date in the count” if you want the end date counted (when it is a business day).</p>
+          </div>
+        </div>
+        <p class="muted" style="font-size:0.85rem;margin-top:20px;"><strong>Note:</strong> Public holidays vary by location. Verify important schedules with your official calendar.</p>
+      </div>
+
+      <aside>
+        <div class="side-card">
+          <h2>Other time &amp; date tools</h2>
+          <ul>
+            <li><a href="/tools/days-between-dates/">Days Between Dates Calculator</a></li>
+            <li><a href="/tools/date-calculator/">Date Calculator</a></li>
+            <li><a href="/tools/week-number-finder/">Week Number Finder</a></li>
+            <li><a href="/tools/countdown-to-date/">Countdown to Date</a></li>
+            <li><a href="/tools/age-calculator/">Age Calculator</a></li>
+            <li><a href="/tools/time-duration-calculator/">Time Duration Calculator</a></li>
+          </ul>
+        </div>
+        <div class="ad-slot">Ad space (add your ad code here after approval)</div>
+      </aside>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div><strong>Time &amp; Date Tools</strong><div class="footer-note">Free online calculators and converters.</div></div>
+        <div class="footer-links"><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy Policy</a><a href="/terms.html">Terms</a></div>
+      </div>
+      <div class="footer-note">&copy; 2026 Time &amp; Date Tools.</div>
+    </div>
+  </footer>
+  <script src="/assets/site.js"></script>
+  <script>
+    (function(){
+      const start = $('startDate');
+      const end = $('endDate');
+      function parseHolidaySet() {
+        const lines = $('holidays').value.split(/\n+/).map(s => s.trim()).filter(Boolean);
+        const set = new Set();
+        for (const line of lines) {
+          if (/^\d{4}-\d{2}-\d{2}$/.test(line)) set.add(line);
+        }
+        return { set, count: lines.length };
+      }
+      function calc() {
+        showError('err','');
+        const s = parseDateInput(start.value);
+        const e = parseDateInput(end.value);
+        if (!s || !e) { showError('err','Please select both a start and end date.'); return; }
+        let a = new Date(s.getFullYear(), s.getMonth(), s.getDate());
+        let b = new Date(e.getFullYear(), e.getMonth(), e.getDate());
+        let sign = 1;
+        if (a > b) { const t=a; a=b; b=t; sign = -1; }
+        const includeEnd = $('includeEnd').checked;
+        const last = new Date(b.getFullYear(), b.getMonth(), b.getDate() + (includeEnd ? 1 : 0));
+        const { set: holidaySet } = parseHolidaySet();
+        let business = 0, weekend = 0, holidayHits = 0, total = 0;
+        const cur = new Date(a.getTime());
+        while (cur < last) {
+          total++;
+          const dow = cur.getDay();
+          const iso = formatDateISO(cur);
+          const isWeekend = (dow === 0 || dow === 6);
+          const isHoliday = holidaySet.has(iso);
+          if (isWeekend) weekend++;
+          else if (isHoliday) holidayHits++;
+          else business++;
+          cur.setDate(cur.getDate() + 1);
+        }
+        // if end before start and not including end in a weird way, handle sign by reversing meaning
+        if (sign < 0) { business = -business; weekend = -weekend; holidayHits = -holidayHits; total = -total; }
+        const absBiz = Math.abs(business);
+        setText('outMain', (business < 0 ? '-' : '') + absBiz.toLocaleString('en-US') + ' business day' + (absBiz === 1 ? '' : 's'));
+        setText('outBiz', (business < 0 ? '-' : '') + Math.abs(business).toLocaleString('en-US'));
+        setText('outWeekend', (weekend < 0 ? '-' : '') + Math.abs(weekend).toLocaleString('en-US'));
+        setText('outHolidays', (holidayHits < 0 ? '-' : '') + Math.abs(holidayHits).toLocaleString('en-US'));
+        setText('outTotal', (total < 0 ? '-' : '') + Math.abs(total).toLocaleString('en-US'));
+      }
+      $('btnCalc').addEventListener('click', calc);
+      $('btnToday').addEventListener('click', function(){ end.value = formatDateISO(new Date()); calc(); });
+      const today = new Date();
+      start.value = formatDateISO(today);
+      const next = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 14);
+      end.value = formatDateISO(next);
+      calc();
+    })();
+  </script>
+</body>
+</html>

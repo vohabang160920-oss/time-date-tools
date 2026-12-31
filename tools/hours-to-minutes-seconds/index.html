@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hours to Minutes &amp; Seconds Converter - Time Unit Converter</title>
+  <meta name="description" content="Convert between hours, minutes, seconds, and decimal time. Free online hours to minutes and seconds converter.">
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">T</span><span>Time &amp; Date Tools</span></a>
+      <nav class="nav" aria-label="Primary">
+        <a href="/">Home</a>
+        <a href="/about.html">About</a>
+        <a href="/contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    <div class="tool-layout">
+      <div class="tool-main">
+        <p class="breadcrumb"><a href="/">Home</a> / Hours to Minutes &amp; Seconds Converter</p>
+        <h1>Hours to Minutes &amp; Seconds Converter</h1>
+        <p class="lede">Convert a time value between hours, minutes, seconds, and decimal hours. Handy for timesheets, workouts, and everyday calculations.</p>
+
+        <div class="panel">
+          <h2>Convert time units</h2>
+          <noscript><div class="noscript">JavaScript is required for this tool to work.</div></noscript>
+          <div class="row">
+            <div class="field">
+              <label for="value">Value</label>
+              <input type="number" id="value" value="1.5" step="any">
+            </div>
+            <div class="field">
+              <label for="unit">From unit</label>
+              <select id="unit">
+                <option value="hours" selected>Hours</option>
+                <option value="minutes">Minutes</option>
+                <option value="seconds">Seconds</option>
+                <option value="days">Days</option>
+              </select>
+            </div>
+          </div>
+          <div class="actions">
+            <button class="btn btn-primary" id="btnCalc" type="button">Convert</button>
+          </div>
+          <div id="err" class="error" aria-live="polite"></div>
+          <div class="result-box" aria-live="polite">
+            <div class="result-label">Converted values</div>
+            <div class="result-value" id="outMain">-</div>
+            <div class="result-grid">
+              <div class="result-item"><div class="k">Days</div><div class="v" id="outDays">-</div></div>
+              <div class="result-item"><div class="k">Hours</div><div class="v" id="outHours">-</div></div>
+              <div class="result-item"><div class="k">Minutes</div><div class="v" id="outMinutes">-</div></div>
+              <div class="result-item"><div class="k">Seconds</div><div class="v" id="outSeconds">-</div></div>
+              <div class="result-item"><div class="k">HH:MM:SS</div><div class="v" id="outHms">-</div></div>
+            </div>
+            <div class="actions" style="margin-top:12px;">
+              <button class="btn btn-secondary btn-small" type="button" data-copy-target="outHms">Copy HH:MM:SS</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="content">
+          <h2>How the conversion works</h2>
+          <p>This tool converts your input into seconds first, then shows the equivalent in days, hours, minutes, and seconds. It also shows a combined HH:MM:SS format for convenience.</p>
+          <ul>
+            <li>1 hour = 60 minutes = 3,600 seconds</li>
+            <li>1 day = 24 hours = 1,440 minutes = 86,400 seconds</li>
+          </ul>
+
+          <h2>Examples</h2>
+          <ul>
+            <li><strong>1.5 hours</strong> = 1 hour 30 minutes = 90 minutes = 5,400 seconds</li>
+            <li><strong>90 minutes</strong> = 1.5 hours = 1 hour 30 minutes</li>
+          </ul>
+
+          <h2>Frequently asked questions</h2>
+          <div class="faq-item">
+            <h3>What is decimal time?</h3>
+            <p>Decimal time expresses time as a decimal number (like 1.5 hours) instead of hours and minutes. It’s common in payroll and timesheets.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Can I convert minutes to hours?</h3>
+            <p>Yes. Select “Minutes” as the unit, enter the value, and the tool will show the equivalent in hours, seconds, and HH:MM:SS.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Does this handle negative values?</h3>
+            <p>This calculator is designed for positive durations. Enter a value of 0 or greater.</p>
+          </div>
+        </div>
+        <p class="muted" style="font-size:0.85rem;margin-top:20px;"><strong>Note:</strong> Results are rounded for display where needed.</p>
+      </div>
+
+      <aside>
+        <div class="side-card">
+          <h2>Other time &amp; date tools</h2>
+          <ul>
+            <li><a href="/tools/time-duration-calculator/">Time Duration Calculator</a></li>
+            <li><a href="/tools/12-24-hour-converter/">12/24 Hour Time Converter</a></li>
+            <li><a href="/tools/days-between-dates/">Days Between Dates Calculator</a></li>
+            <li><a href="/tools/date-calculator/">Date Calculator</a></li>
+            <li><a href="/tools/countdown-to-date/">Countdown to Date</a></li>
+            <li><a href="/tools/unix-timestamp-converter/">Unix Timestamp Converter</a></li>
+          </ul>
+        </div>
+        <div class="ad-slot">Ad space (add your ad code here after approval)</div>
+      </aside>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div><strong>Time &amp; Date Tools</strong><div class="footer-note">Free online calculators and converters.</div></div>
+        <div class="footer-links"><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy Policy</a><a href="/terms.html">Terms</a></div>
+      </div>
+      <div class="footer-note">&copy; 2026 Time &amp; Date Tools.</div>
+    </div>
+  </footer>
+  <script src="/assets/site.js"></script>
+  <script>
+    (function(){
+      function fmt(n) {
+        if (!Number.isFinite(n)) return '-';
+        const s = (Math.round(n * 1000000) / 1000000).toString();
+        return s;
+      }
+      function calc() {
+        showError('err','');
+        const v = Number($('value').value);
+        const unit = $('unit').value;
+        if (!Number.isFinite(v)) { showError('err','Please enter a valid number.'); return; }
+        if (v < 0) { showError('err','Please enter a value of 0 or greater.'); return; }
+        let seconds = v;
+        if (unit === 'minutes') seconds = v * 60;
+        else if (unit === 'hours') seconds = v * 3600;
+        else if (unit === 'days') seconds = v * 86400;
+        const days = seconds / 86400;
+        const hours = seconds / 3600;
+        const minutes = seconds / 60;
+        const wholeH = Math.floor(seconds / 3600);
+        const remM = Math.floor((seconds % 3600) / 60);
+        const remS = Math.round((seconds % 60) * 1000) / 1000;
+        const remSStr = (Math.floor(remS) === remS) ? String(remS).padStart(2,'0') : remS.toFixed(3).replace(/\.?0+$/,'');
+        const hms = wholeH + ':' + pad(remM) + ':' + (remS < 10 ? '0' : '') + remSStr.replace(/^0(?=\d\.)/,'');
+
+        setText('outMain', fmt(hours) + ' hours = ' + fmt(minutes) + ' minutes = ' + fmt(seconds) + ' seconds');
+        setText('outDays', fmt(days));
+        setText('outHours', fmt(hours));
+        setText('outMinutes', fmt(minutes));
+        setText('outSeconds', fmt(seconds));
+        // clean HH:MM:SS
+        const sWhole = Math.floor(remS);
+        const sFrac = remS - sWhole;
+        const hmsClean = wholeH + ':' + pad(remM) + ':' + pad(sWhole) + (sFrac ? ('.' + String(sFrac).slice(2).replace(/0+$/,'')) : '');
+        setText('outHms', hmsClean);
+      }
+      $('btnCalc').addEventListener('click', calc);
+      $('value').addEventListener('input', calc);
+      $('unit').addEventListener('change', calc);
+      calc();
+    })();
+  </script>
+</body>
+</html>

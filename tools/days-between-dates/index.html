@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Days Between Dates Calculator - Count Days Between Two Dates</title>
+  <meta name="description" content="Calculate the number of days, weeks, and months between two dates. Free online days between dates calculator.">
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">T</span><span>Time &amp; Date Tools</span></a>
+      <nav class="nav" aria-label="Primary">
+        <a href="/">Home</a>
+        <a href="/about.html">About</a>
+        <a href="/contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    <div class="tool-layout">
+      <div class="tool-main">
+        <p class="breadcrumb"><a href="/">Home</a> / Days Between Dates Calculator</p>
+        <h1>Days Between Dates Calculator</h1>
+        <p class="lede">Find out how many days are between two dates. You can also see the difference in weeks, hours, and an approximate month/year breakdown.</p>
+
+        <div class="panel">
+          <h2>Calculate the difference</h2>
+          <noscript><div class="noscript">JavaScript is required for this tool to work.</div></noscript>
+          <div class="row">
+            <div class="field">
+              <label for="startDate">Start date</label>
+              <input type="date" id="startDate">
+            </div>
+            <div class="field">
+              <label for="endDate">End date</label>
+              <input type="date" id="endDate">
+            </div>
+          </div>
+          <div class="field">
+            <label style="display:flex;gap:8px;align-items:flex-start;font-weight:500;">
+              <input type="checkbox" id="includeEnd" style="width:auto;margin-top:4px;">
+              <span>Include end date (adds 1 day)</span>
+            </label>
+          </div>
+          <div class="actions">
+            <button class="btn btn-primary" id="btnCalc" type="button">Calculate</button>
+            <button class="btn btn-secondary" id="btnToday" type="button">Set end to today</button>
+          </div>
+          <div id="err" class="error" aria-live="polite"></div>
+          <div class="result-box" aria-live="polite">
+            <div class="result-label">Result</div>
+            <div class="result-value" id="outMain">-</div>
+            <div class="result-grid">
+              <div class="result-item"><div class="k">Total days</div><div class="v" id="outDays">-</div></div>
+              <div class="result-item"><div class="k">Weeks &amp; days</div><div class="v" id="outWeeks">-</div></div>
+              <div class="result-item"><div class="k">Total hours</div><div class="v" id="outHours">-</div></div>
+              <div class="result-item"><div class="k">Approx. months</div><div class="v" id="outMonths">-</div></div>
+            </div>
+            <div class="actions" style="margin-top:12px;">
+              <button class="btn btn-secondary btn-small" type="button" data-copy-target="outMain">Copy result</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="content">
+          <h2>How the days between dates calculation works</h2>
+          <p>This calculator counts the number of calendar days between two dates. By default it counts the difference between the dates (for example, Jan 1 to Jan 2 is 1 day). If you check “Include end date,” one extra day is added to include both the start and end dates in the count.</p>
+
+          <h2>Example</h2>
+          <ul>
+            <li>From <strong>2026-01-01</strong> to <strong>2026-01-31</strong> = <strong>30 days</strong> (or 31 days if you include the end date).</li>
+          </ul>
+
+          <h2>Frequently asked questions</h2>
+          <div class="faq-item">
+            <h3>Does this include the end date?</h3>
+            <p>Only if you check the “Include end date” option. Different situations use different conventions, so you can choose the one you need.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Does it count business days?</h3>
+            <p>No. This tool counts calendar days. For working days only, use the <a href="/tools/business-days-calculator/">Business Days Calculator</a>.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Why is the month result approximate?</h3>
+            <p>Months have different lengths (28–31 days), so a month difference can’t be expressed as a single fixed number of days. The day count is exact.</p>
+          </div>
+        </div>
+        <p class="muted" style="font-size:0.85rem;margin-top:20px;"><strong>Note:</strong> Results are for general information. Verify important dates with an official source.</p>
+      </div>
+
+      <aside>
+        <div class="side-card">
+          <h2>Other time &amp; date tools</h2>
+          <ul>
+            <li><a href="/tools/date-calculator/">Date Calculator</a></li>
+            <li><a href="/tools/business-days-calculator/">Business Days Calculator</a></li>
+            <li><a href="/tools/age-calculator/">Age Calculator</a></li>
+            <li><a href="/tools/countdown-to-date/">Countdown to Date</a></li>
+            <li><a href="/tools/week-number-finder/">Week Number Finder</a></li>
+            <li><a href="/tools/time-duration-calculator/">Time Duration Calculator</a></li>
+          </ul>
+        </div>
+        <div class="ad-slot">Ad space (add your ad code here after approval)</div>
+      </aside>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div><strong>Time &amp; Date Tools</strong><div class="footer-note">Free online calculators and converters.</div></div>
+        <div class="footer-links"><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy Policy</a><a href="/terms.html">Terms</a></div>
+      </div>
+      <div class="footer-note">&copy; 2026 Time &amp; Date Tools.</div>
+    </div>
+  </footer>
+  <script src="/assets/site.js"></script>
+  <script>
+    (function(){
+      const start = $('startDate');
+      const end = $('endDate');
+      function calc() {
+        showError('err','');
+        const s = parseDateInput(start.value);
+        const e = parseDateInput(end.value);
+        if (!s || !e) { showError('err','Please select both a start and end date.'); return; }
+        let days = Math.round((e - s) / 86400000);
+        if ($('includeEnd').checked) days += (days >= 0 ? 1 : -1);
+        const abs = Math.abs(days);
+        const sign = days < 0 ? '-' : '';
+        const weeks = Math.floor(abs / 7);
+        const remDays = abs % 7;
+        setText('outMain', sign + abs.toLocaleString('en-US') + ' day' + (abs === 1 ? '' : 's'));
+        setText('outDays', sign + abs.toLocaleString('en-US'));
+        setText('outWeeks', sign + weeks + ' wk ' + remDays + ' day' + (remDays === 1 ? '' : 's'));
+        setText('outHours', sign + (abs * 24).toLocaleString('en-US'));
+        const months = (abs / 30.436875);
+        setText('outMonths', sign + months.toFixed(2));
+      }
+      $('btnCalc').addEventListener('click', calc);
+      $('btnToday').addEventListener('click', function(){ end.value = formatDateISO(new Date()); calc(); });
+      // defaults
+      const today = new Date();
+      const next = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 30);
+      start.value = formatDateISO(today);
+      end.value = formatDateISO(next);
+      calc();
+    })();
+  </script>
+</body>
+</html>

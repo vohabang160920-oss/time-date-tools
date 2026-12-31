@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UTC to Local Time Converter - Convert UTC and Local Time</title>
+  <meta name="description" content="Convert UTC time to your local time zone, or convert local time to UTC. Free online UTC to local time converter.">
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">T</span><span>Time &amp; Date Tools</span></a>
+      <nav class="nav" aria-label="Primary">
+        <a href="/">Home</a>
+        <a href="/about.html">About</a>
+        <a href="/contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    <div class="tool-layout">
+      <div class="tool-main">
+        <p class="breadcrumb"><a href="/">Home</a> / UTC to Local Time Converter</p>
+        <h1>UTC to Local Time Converter</h1>
+        <p class="lede">Convert Coordinated Universal Time (UTC) to your local time, or convert your local time to UTC. Your local time zone is detected automatically.</p>
+
+        <div class="panel">
+          <h2>UTC to local time</h2>
+          <noscript><div class="noscript">JavaScript is required for this tool to work.</div></noscript>
+          <div class="field">
+            <label for="utcInput">UTC date &amp; time</label>
+            <input type="datetime-local" id="utcInput" step="1">
+          </div>
+          <div class="actions">
+            <button class="btn btn-primary" id="btnUtcToLocal" type="button">Convert to local time</button>
+            <button class="btn btn-secondary" id="btnUtcNow" type="button">Use current UTC time</button>
+          </div>
+          <div id="err1" class="error" aria-live="polite"></div>
+          <div class="result-box" aria-live="polite">
+            <div class="result-label">Local time</div>
+            <div class="result-value" id="outLocal">-</div>
+            <div class="result-note" id="outLocalNote"></div>
+            <div class="actions" style="margin-top:12px;">
+              <button class="btn btn-secondary btn-small" type="button" data-copy-target="outLocal">Copy result</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2>Local time to UTC</h2>
+          <div class="field">
+            <label for="localInput">Local date &amp; time</label>
+            <input type="datetime-local" id="localInput" step="1">
+          </div>
+          <div class="actions">
+            <button class="btn btn-primary" id="btnLocalToUtc" type="button">Convert to UTC</button>
+            <button class="btn btn-secondary" id="btnLocalNow" type="button">Use current local time</button>
+          </div>
+          <div id="err2" class="error" aria-live="polite"></div>
+          <div class="result-box" aria-live="polite">
+            <div class="result-label">UTC time</div>
+            <div class="result-value" id="outUtc">-</div>
+            <div class="result-note" id="outUtcNote"></div>
+            <div class="actions" style="margin-top:12px;">
+              <button class="btn btn-secondary btn-small" type="button" data-copy-target="outUtc">Copy result</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="content">
+          <h2>What is UTC?</h2>
+          <p>UTC (Coordinated Universal Time) is the world's primary time standard. It does not change with daylight saving time. Local times are expressed as offsets from UTC (for example, UTC+7 or UTC-5).</p>
+
+          <h2>Example</h2>
+          <ul>
+            <li><strong>2026-06-01 12:00:00 UTC</strong> = <strong>2026-06-01 19:00:00</strong> in Asia/Ho_Chi_Minh (UTC+7).</li>
+          </ul>
+
+          <h2>Frequently asked questions</h2>
+          <div class="faq-item">
+            <h3>Is UTC the same as GMT?</h3>
+            <p>They are very close and often used interchangeably in everyday contexts. UTC is the modern time standard; GMT is a time zone used in some regions (and can refer to different things historically).</p>
+          </div>
+          <div class="faq-item">
+            <h3>Does UTC observe daylight saving time?</h3>
+            <p>No. UTC stays the same year-round. Your local offset from UTC may change if your region observes daylight saving time.</p>
+          </div>
+          <div class="faq-item">
+            <h3>How does this tool know my local time zone?</h3>
+            <p>It reads the time zone setting from your browser/device. You can convert between any two zones using the <a href="/tools/time-zone-converter/">Time Zone Converter</a>.</p>
+          </div>
+        </div>
+        <p class="muted" style="font-size:0.85rem;margin-top:20px;"><strong>Note:</strong> Results depend on your device's time zone settings.</p>
+      </div>
+
+      <aside>
+        <div class="side-card">
+          <h2>Other time &amp; date tools</h2>
+          <ul>
+            <li><a href="/tools/time-zone-converter/">Time Zone Converter</a></li>
+            <li><a href="/tools/unix-timestamp-converter/">Unix Timestamp Converter</a></li>
+            <li><a href="/tools/time-duration-calculator/">Time Duration Calculator</a></li>
+            <li><a href="/tools/12-24-hour-converter/">12/24 Hour Time Converter</a></li>
+            <li><a href="/tools/days-between-dates/">Days Between Dates Calculator</a></li>
+            <li><a href="/tools/countdown-to-date/">Countdown to Date</a></li>
+          </ul>
+        </div>
+        <div class="ad-slot">Ad space (add your ad code here after approval)</div>
+      </aside>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div><strong>Time &amp; Date Tools</strong><div class="footer-note">Free online calculators and converters.</div></div>
+        <div class="footer-links"><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy Policy</a><a href="/terms.html">Terms</a></div>
+      </div>
+      <div class="footer-note">&copy; 2026 Time &amp; Date Tools.</div>
+    </div>
+  </footer>
+  <script src="/assets/site.js"></script>
+  <script>
+    (function(){
+      const localTz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'Local';
+      function pad2(n){return String(n).padStart(2,'0');}
+      function toLocalInputValue(d){
+        return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate())+'T'+pad2(d.getHours())+':'+pad2(d.getMinutes())+':'+pad2(d.getSeconds());
+      }
+      function toUtcInputValue(d){
+        return d.getUTCFullYear()+'-'+pad2(d.getUTCMonth()+1)+'-'+pad2(d.getUTCDate())+'T'+pad2(d.getUTCHours())+':'+pad2(d.getUTCMinutes())+':'+pad2(d.getUTCSeconds());
+      }
+      function utcToLocal() {
+        showError('err1','');
+        const v = $('utcInput').value;
+        if (!v) { showError('err1','Please enter a UTC date and time.'); return; }
+        const [datePart, timePart] = v.split('T');
+        const [y,mo,da] = datePart.split('-').map(Number);
+        const [h,mi,s] = (timePart || '00:00:00').split(':').map(Number);
+        const d = new Date(Date.UTC(y,mo-1,da,h||0,mi||0,s||0));
+        if (isNaN(d.getTime())) { showError('err1','Invalid date/time.'); return; }
+        const fmt = {weekday:'short', year:'numeric', month:'long', day:'2-digit', hour:'2-digit', minute:'2-digit', second:'2-digit', hour12:false, timeZoneName:'short'};
+        setText('outLocal', new Intl.DateTimeFormat('en-US', Object.assign({timeZone: localTz}, fmt)).format(d));
+        const offset = -d.getTimezoneOffset();
+        setText('outLocalNote', 'Your time zone: ' + localTz + ' (' + formatOffset(offset) + ')');
+      }
+      function localToUtc() {
+        showError('err2','');
+        const v = $('localInput').value;
+        if (!v) { showError('err2','Please enter a local date and time.'); return; }
+        const d = new Date(v);
+        if (isNaN(d.getTime())) { showError('err2','Invalid date/time.'); return; }
+        const fmt = {weekday:'short', year:'numeric', month:'long', day:'2-digit', hour:'2-digit', minute:'2-digit', second:'2-digit', hour12:false, timeZone:'UTC', timeZoneName:'short'};
+        setText('outUtc', new Intl.DateTimeFormat('en-US', fmt).format(d));
+        const offset = -d.getTimezoneOffset();
+        setText('outUtcNote', 'Converted from ' + localTz + ' (' + formatOffset(offset) + ') to UTC.');
+      }
+
+      $('btnUtcToLocal').addEventListener('click', utcToLocal);
+      $('btnLocalToUtc').addEventListener('click', localToUtc);
+      $('btnUtcNow').addEventListener('click', function(){ $('utcInput').value = toUtcInputValue(new Date()); utcToLocal(); });
+      $('btnLocalNow').addEventListener('click', function(){ $('localInput').value = toLocalInputValue(new Date()); localToUtc(); });
+
+      const now = new Date();
+      $('utcInput').value = toUtcInputValue(now);
+      $('localInput').value = toLocalInputValue(now);
+      utcToLocal();
+      localToUtc();
+    })();
+  </script>
+</body>
+</html>

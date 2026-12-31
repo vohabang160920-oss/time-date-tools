@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Date Calculator - Add or Subtract Days, Weeks, Months</title>
+  <meta name="description" content="Add or subtract days, weeks, months, or years from a date. Free online date calculator to find a future or past date.">
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">T</span><span>Time &amp; Date Tools</span></a>
+      <nav class="nav" aria-label="Primary">
+        <a href="/">Home</a>
+        <a href="/about.html">About</a>
+        <a href="/contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    <div class="tool-layout">
+      <div class="tool-main">
+        <p class="breadcrumb"><a href="/">Home</a> / Date Calculator</p>
+        <h1>Date Calculator</h1>
+        <p class="lede">Add or subtract days, weeks, months, or years from a start date. Useful for finding a deadline, a future date, or a past date.</p>
+
+        <div class="panel">
+          <h2>Add or subtract from a date</h2>
+          <noscript><div class="noscript">JavaScript is required for this tool to work.</div></noscript>
+          <div class="field">
+            <label for="startDate">Start date</label>
+            <input type="date" id="startDate">
+          </div>
+          <div class="row">
+            <div class="field">
+              <label for="op">Operation</label>
+              <select id="op">
+                <option value="add" selected>Add (+)</option>
+                <option value="subtract">Subtract (-)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="amount">Amount</label>
+              <input type="number" id="amount" value="30" min="0" step="1">
+            </div>
+          </div>
+          <div class="field">
+            <label for="unit">Unit</label>
+            <select id="unit">
+              <option value="days" selected>Days</option>
+              <option value="weeks">Weeks</option>
+              <option value="months">Months</option>
+              <option value="years">Years</option>
+            </select>
+          </div>
+          <div class="actions">
+            <button class="btn btn-primary" id="btnCalc" type="button">Calculate date</button>
+            <button class="btn btn-secondary" id="btnToday" type="button">Use today</button>
+          </div>
+          <div id="err" class="error" aria-live="polite"></div>
+          <div class="result-box" aria-live="polite">
+            <div class="result-label">Resulting date</div>
+            <div class="result-value" id="outDate">-</div>
+            <div class="result-note" id="outDetail"></div>
+            <div class="actions" style="margin-top:12px;">
+              <button class="btn btn-secondary btn-small" type="button" data-copy-target="outDate">Copy result</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="content">
+          <h2>How to use the date calculator</h2>
+          <p>Choose a start date, pick whether to add or subtract, enter an amount, and select a unit (days, weeks, months, or years). The result shows the new calendar date.</p>
+          <p>When adding months or years, the calculator preserves the day of month when possible. If the target month is shorter (for example, adding 1 month to January 31), the result moves to the last day of that month.</p>
+
+          <h2>Example</h2>
+          <ul>
+            <li><strong>2026-03-01</strong> + <strong>90 days</strong> = <strong>2026-05-30</strong></li>
+            <li><strong>2026-01-31</strong> + <strong>1 month</strong> = <strong>2026-02-28</strong> (2026 is not a leap year)</li>
+          </ul>
+
+          <h2>Frequently asked questions</h2>
+          <div class="faq-item">
+            <h3>Can I subtract dates to get a new date?</h3>
+            <p>Yes. Choose “Subtract” to go back in time by the amount you enter.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Does this count business days?</h3>
+            <p>No, this calculator uses calendar days/weeks/months/years. For working days, use the <a href="/tools/business-days-calculator/">Business Days Calculator</a>.</p>
+          </div>
+          <div class="faq-item">
+            <h3>How are months handled?</h3>
+            <p>Months vary in length. Adding one month moves to the same day in the next month when it exists; otherwise it uses the last valid day of that month.</p>
+          </div>
+        </div>
+        <p class="muted" style="font-size:0.85rem;margin-top:20px;"><strong>Note:</strong> Results are for general information. Verify important deadlines with an official source.</p>
+      </div>
+
+      <aside>
+        <div class="side-card">
+          <h2>Other time &amp; date tools</h2>
+          <ul>
+            <li><a href="/tools/days-between-dates/">Days Between Dates Calculator</a></li>
+            <li><a href="/tools/business-days-calculator/">Business Days Calculator</a></li>
+            <li><a href="/tools/age-calculator/">Age Calculator</a></li>
+            <li><a href="/tools/countdown-to-date/">Countdown to Date</a></li>
+            <li><a href="/tools/week-number-finder/">Week Number Finder</a></li>
+            <li><a href="/tools/time-zone-converter/">Time Zone Converter</a></li>
+          </ul>
+        </div>
+        <div class="ad-slot">Ad space (add your ad code here after approval)</div>
+      </aside>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div><strong>Time &amp; Date Tools</strong><div class="footer-note">Free online calculators and converters.</div></div>
+        <div class="footer-links"><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy Policy</a><a href="/terms.html">Terms</a></div>
+      </div>
+      <div class="footer-note">&copy; 2026 Time &amp; Date Tools.</div>
+    </div>
+  </footer>
+  <script src="/assets/site.js"></script>
+  <script>
+    (function(){
+      const start = $('startDate');
+      function addMonths(date, months) {
+        const y = date.getFullYear();
+        const m = date.getMonth();
+        const d = date.getDate();
+        const target = new Date(y, m + months, 1);
+        const lastDay = new Date(target.getFullYear(), target.getMonth() + 1, 0).getDate();
+        target.setDate(Math.min(d, lastDay));
+        return target;
+      }
+      function calc() {
+        showError('err','');
+        const s = parseDateInput(start.value);
+        if (!s) { showError('err','Please select a start date.'); return; }
+        const amount = Number($('amount').value);
+        if (!Number.isFinite(amount) || amount < 0) { showError('err','Please enter a valid amount (0 or more).'); return; }
+        const sign = $('op').value === 'subtract' ? -1 : 1;
+        const n = sign * amount;
+        const unit = $('unit').value;
+        let out = new Date(s.getTime());
+        if (unit === 'days') out.setDate(out.getDate() + n);
+        else if (unit === 'weeks') out.setDate(out.getDate() + n * 7);
+        else if (unit === 'months') out = addMonths(out, n);
+        else if (unit === 'years') out = addMonths(out, n * 12);
+        const opts = { weekday:'long', year:'numeric', month:'long', day:'numeric' };
+        setText('outDate', out.toLocaleDateString('en-US', opts));
+        setText('outDetail', (sign < 0 ? 'Subtracted ' : 'Added ') + amount.toLocaleString('en-US') + ' ' + unit + ' from ' + s.toLocaleDateString('en-US', opts) + '.');
+      }
+      $('btnCalc').addEventListener('click', calc);
+      $('btnToday').addEventListener('click', function(){ start.value = formatDateISO(new Date()); calc(); });
+      start.value = formatDateISO(new Date());
+      calc();
+    })();
+  </script>
+</body>
+</html>

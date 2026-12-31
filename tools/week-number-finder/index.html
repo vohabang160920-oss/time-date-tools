@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Week Number Finder - ISO Week Number Calculator</title>
+  <meta name="description" content="Find the ISO week number for any date. See the week's start and end dates. Free online week number calculator.">
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">T</span><span>Time &amp; Date Tools</span></a>
+      <nav class="nav" aria-label="Primary">
+        <a href="/">Home</a>
+        <a href="/about.html">About</a>
+        <a href="/contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    <div class="tool-layout">
+      <div class="tool-main">
+        <p class="breadcrumb"><a href="/">Home</a> / Week Number Finder</p>
+        <h1>Week Number Finder</h1>
+        <p class="lede">Find the ISO week number for any date. You’ll also see the start (Monday) and end (Sunday) of that ISO week.</p>
+
+        <div class="panel">
+          <h2>Find week number</h2>
+          <noscript><div class="noscript">JavaScript is required for this tool to work.</div></noscript>
+          <div class="field">
+            <label for="dateInput">Date</label>
+            <input type="date" id="dateInput">
+          </div>
+          <div class="actions">
+            <button class="btn btn-primary" id="btnCalc" type="button">Find week number</button>
+            <button class="btn btn-secondary" id="btnToday" type="button">Use today</button>
+          </div>
+          <div id="err" class="error" aria-live="polite"></div>
+          <div class="result-box" aria-live="polite">
+            <div class="result-label">ISO Week</div>
+            <div class="result-value" id="outMain">-</div>
+            <div class="result-grid">
+              <div class="result-item"><div class="k">Week starts (Mon)</div><div class="v" id="outStart">-</div></div>
+              <div class="result-item"><div class="k">Week ends (Sun)</div><div class="v" id="outEnd">-</div></div>
+              <div class="result-item"><div class="k">Day of year</div><div class="v" id="outDoy">-</div></div>
+              <div class="result-item"><div class="k">Day of week</div><div class="v" id="outDow">-</div></div>
+            </div>
+            <div class="actions" style="margin-top:12px;">
+              <button class="btn btn-secondary btn-small" type="button" data-copy-target="outMain">Copy result</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="content">
+          <h2>What is an ISO week number?</h2>
+          <p>The ISO week date system (ISO-8601) is an international standard for numbering weeks. In this system:</p>
+          <ul>
+            <li>Weeks start on <strong>Monday</strong> and end on Sunday.</li>
+            <li>Week 1 is the week that contains the first Thursday of the year (equivalently, the week containing January 4).</li>
+            <li>A year can have 52 or 53 ISO weeks.</li>
+          </ul>
+
+          <h2>Example</h2>
+          <ul>
+            <li><strong>2026-12-31</strong> falls in <strong>ISO Week 53 of 2026</strong> (2026-W53).</li>
+          </ul>
+
+          <h2>Frequently asked questions</h2>
+          <div class="faq-item">
+            <h3>Why is the ISO week year sometimes different from the calendar year?</h3>
+            <p>Dates near the start or end of a calendar year can belong to the last ISO week of the previous year or the first ISO week of the next year. This is normal in the ISO-8601 system.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Do all countries use ISO week numbers?</h3>
+            <p>No. Some countries or businesses use different week-numbering conventions (for example, weeks starting on Sunday). This tool uses the ISO-8601 standard.</p>
+          </div>
+          <div class="faq-item">
+            <h3>How many weeks are in a year?</h3>
+            <p>Most years have 52 ISO weeks, but some have 53.</p>
+          </div>
+        </div>
+        <p class="muted" style="font-size:0.85rem;margin-top:20px;"><strong>Note:</strong> This tool uses the ISO-8601 week definition.</p>
+      </div>
+
+      <aside>
+        <div class="side-card">
+          <h2>Other time &amp; date tools</h2>
+          <ul>
+            <li><a href="/tools/days-between-dates/">Days Between Dates Calculator</a></li>
+            <li><a href="/tools/date-calculator/">Date Calculator</a></li>
+            <li><a href="/tools/countdown-to-date/">Countdown to Date</a></li>
+            <li><a href="/tools/age-calculator/">Age Calculator</a></li>
+            <li><a href="/tools/business-days-calculator/">Business Days Calculator</a></li>
+            <li><a href="/tools/time-zone-converter/">Time Zone Converter</a></li>
+          </ul>
+        </div>
+        <div class="ad-slot">Ad space (add your ad code here after approval)</div>
+      </aside>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div><strong>Time &amp; Date Tools</strong><div class="footer-note">Free online calculators and converters.</div></div>
+        <div class="footer-links"><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy Policy</a><a href="/terms.html">Terms</a></div>
+      </div>
+      <div class="footer-note">&copy; 2026 Time &amp; Date Tools.</div>
+    </div>
+  </footer>
+  <script src="/assets/site.js"></script>
+  <script>
+    (function(){
+      const dateInput = $('dateInput');
+      function getISOWeek(date) {
+        const d = new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()));
+        const dayNum = d.getUTCDay() || 7; // Mon=1..Sun=7
+        d.setUTCDate(d.getUTCDate() + 4 - dayNum); // nearest Thursday
+        const isoYear = d.getUTCFullYear();
+        const yearStart = new Date(Date.UTC(isoYear, 0, 1));
+        const week = Math.ceil((((d - yearStart) / 86400000) + 1) / 7);
+        return { week, isoYear };
+      }
+      function startOfISOWeek(date) {
+        const d = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+        const day = d.getDay() || 7; // Mon=1..Sun=7
+        d.setDate(d.getDate() - (day - 1));
+        return d;
+      }
+      function dayOfYear(date) {
+        const start = new Date(date.getFullYear(), 0, 0);
+        const diff = date - start;
+        return Math.floor(diff / 86400000);
+      }
+      function calc() {
+        showError('err','');
+        const d = parseDateInput(dateInput.value);
+        if (!d) { showError('err','Please select a date.'); return; }
+        const {week, isoYear} = getISOWeek(d);
+        const start = startOfISOWeek(d);
+        const end = new Date(start.getFullYear(), start.getMonth(), start.getDate() + 6);
+        setText('outMain', 'Week ' + week + ', ' + isoYear + ' (' + isoYear + '-W' + pad(week) + ')');
+        const fmt = {weekday:'short', year:'numeric', month:'short', day:'numeric'};
+        setText('outStart', start.toLocaleDateString('en-US', fmt));
+        setText('outEnd', end.toLocaleDateString('en-US', fmt));
+        setText('outDoy', dayOfYear(d));
+        setText('outDow', d.toLocaleDateString('en-US', {weekday:'long'}));
+      }
+      $('btnCalc').addEventListener('click', calc);
+      $('btnToday').addEventListener('click', function(){ dateInput.value = formatDateISO(new Date()); calc(); });
+      dateInput.value = formatDateISO(new Date());
+      calc();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Age Calculator - Calculate Your Exact Age</title>
+  <meta name="description" content="Calculate your exact age in years, months, and days from your date of birth. Free online age calculator.">
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">T</span><span>Time &amp; Date Tools</span></a>
+      <nav class="nav" aria-label="Primary">
+        <a href="/">Home</a>
+        <a href="/about.html">About</a>
+        <a href="/contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    <div class="tool-layout">
+      <div class="tool-main">
+        <p class="breadcrumb"><a href="/">Home</a> / Age Calculator</p>
+        <h1>Age Calculator</h1>
+        <p class="lede">Find your exact age in years, months, and days. Enter your date of birth and the date you want to calculate the age on (defaults to today).</p>
+
+        <div class="panel">
+          <h2>Calculate age</h2>
+          <noscript><div class="noscript">JavaScript is required for this tool to work.</div></noscript>
+          <div class="row">
+            <div class="field">
+              <label for="dob">Date of birth</label>
+              <input type="date" id="dob">
+            </div>
+            <div class="field">
+              <label for="asof">Age on this date</label>
+              <input type="date" id="asof">
+            </div>
+          </div>
+          <div class="actions">
+            <button class="btn btn-primary" id="btnCalc" type="button">Calculate age</button>
+            <button class="btn btn-secondary" id="btnToday" type="button">Set to today</button>
+          </div>
+          <div id="err" class="error" aria-live="polite"></div>
+          <div class="result-box" aria-live="polite">
+            <div class="result-label">Age</div>
+            <div class="result-value" id="outMain">-</div>
+            <div class="result-grid">
+              <div class="result-item"><div class="k">Total months</div><div class="v" id="outMonths">-</div></div>
+              <div class="result-item"><div class="k">Total weeks</div><div class="v" id="outWeeks">-</div></div>
+              <div class="result-item"><div class="k">Total days</div><div class="v" id="outDays">-</div></div>
+              <div class="result-item"><div class="k">Next birthday</div><div class="v" id="outNext">-</div></div>
+            </div>
+            <div class="actions" style="margin-top:12px;">
+              <button class="btn btn-secondary btn-small" type="button" data-copy-target="outMain">Copy result</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="content">
+          <h2>How age is calculated</h2>
+          <p>This age calculator finds the difference between your date of birth and another date in calendar years, months, and days. It accounts for different month lengths and leap years in the calendar calculation.</p>
+
+          <h2>Example</h2>
+          <ul>
+            <li>Date of birth: <strong>1990-06-15</strong>, age on <strong>2026-12-31</strong> = <strong>36 years, 6 months, 16 days</strong>.</li>
+          </ul>
+
+          <h2>Frequently asked questions</h2>
+          <div class="faq-item">
+            <h3>Can I calculate age on a past or future date?</h3>
+            <p>Yes. Change the “Age on this date” field to any date you want to measure against.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Why does the total days count look different from years/months/days?</h3>
+            <p>The years/months/days result is a calendar breakdown. The total days is the exact number of days between the two dates, which doesn't convert perfectly because months have different lengths.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Is this suitable for legal or medical use?</h3>
+            <p>This tool is for general information. For legal, medical, or official purposes, confirm age using the rules that apply in your situation.</p>
+          </div>
+        </div>
+        <p class="muted" style="font-size:0.85rem;margin-top:20px;"><strong>Note:</strong> Results are for general information only.</p>
+      </div>
+
+      <aside>
+        <div class="side-card">
+          <h2>Other time &amp; date tools</h2>
+          <ul>
+            <li><a href="/tools/days-between-dates/">Days Between Dates Calculator</a></li>
+            <li><a href="/tools/date-calculator/">Date Calculator</a></li>
+            <li><a href="/tools/countdown-to-date/">Countdown to Date</a></li>
+            <li><a href="/tools/week-number-finder/">Week Number Finder</a></li>
+            <li><a href="/tools/business-days-calculator/">Business Days Calculator</a></li>
+            <li><a href="/tools/unix-timestamp-converter/">Unix Timestamp Converter</a></li>
+          </ul>
+        </div>
+        <div class="ad-slot">Ad space (add your ad code here after approval)</div>
+      </aside>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div><strong>Time &amp; Date Tools</strong><div class="footer-note">Free online calculators and converters.</div></div>
+        <div class="footer-links"><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy Policy</a><a href="/terms.html">Terms</a></div>
+      </div>
+      <div class="footer-note">&copy; 2026 Time &amp; Date Tools.</div>
+    </div>
+  </footer>
+  <script src="/assets/site.js"></script>
+  <script>
+    (function(){
+      const dob = $('dob');
+      const asof = $('asof');
+      function calcAge(birth, ref) {
+        let years = ref.getFullYear() - birth.getFullYear();
+        let months = ref.getMonth() - birth.getMonth();
+        let days = ref.getDate() - birth.getDate();
+        if (days < 0) {
+          const prevMonthLastDay = new Date(ref.getFullYear(), ref.getMonth(), 0).getDate();
+          days += prevMonthLastDay;
+          months -= 1;
+        }
+        if (months < 0) { months += 12; years -= 1; }
+        return { years, months, days };
+      }
+      function nextBirthday(birth, ref) {
+        let next = new Date(ref.getFullYear(), birth.getMonth(), birth.getDate());
+        // handle Feb 29 birthdays
+        if (birth.getMonth() === 1 && birth.getDate() === 29 && next.getDate() !== 29) {
+          next = new Date(ref.getFullYear(), 2, 0); // Feb 28 in non-leap years
+        }
+        if (next < new Date(ref.getFullYear(), ref.getMonth(), ref.getDate())) {
+          next = new Date(ref.getFullYear() + 1, birth.getMonth(), birth.getDate());
+          if (birth.getMonth() === 1 && birth.getDate() === 29 && next.getDate() !== 29) {
+            next = new Date(ref.getFullYear() + 1, 2, 0);
+          }
+        }
+        return next;
+      }
+      function calc() {
+        showError('err','');
+        const b = parseDateInput(dob.value);
+        const r = parseDateInput(asof.value);
+        if (!b || !r) { showError('err','Please select both dates.'); return; }
+        if (r < b) { showError('err','The “Age on this date” must be on or after the date of birth.'); return; }
+        const a = calcAge(b, r);
+        setText('outMain', a.years + ' years, ' + a.months + ' months, ' + a.days + ' days');
+        const totalDays = Math.round((r - b) / 86400000);
+        const totalMonths = a.years * 12 + a.months;
+        setText('outMonths', totalMonths.toLocaleString('en-US') + ' months (' + a.days + ' days)');
+        setText('outWeeks', Math.floor(totalDays/7).toLocaleString('en-US') + ' weeks (' + (totalDays%7) + ' days)');
+        setText('outDays', totalDays.toLocaleString('en-US'));
+        const nb = nextBirthday(b, r);
+        const daysUntil = Math.round((nb - new Date(r.getFullYear(), r.getMonth(), r.getDate())) / 86400000);
+        if (daysUntil === 0) setText('outNext', 'Today 🎉');
+        else setText('outNext', nb.toLocaleDateString('en-US', {month:'long', day:'numeric', year:'numeric'}) + ' (' + daysUntil + ' days)');
+      }
+      $('btnCalc').addEventListener('click', calc);
+      $('btnToday').addEventListener('click', function(){ asof.value = formatDateISO(new Date()); calc(); });
+      const today = new Date();
+      asof.value = formatDateISO(today);
+      dob.value = (today.getFullYear() - 25) + '-' + pad(today.getMonth()+1) + '-' + pad(today.getDate());
+      calc();
+    })();
+  </script>
+</body>
+</html>

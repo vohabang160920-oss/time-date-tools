@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Countdown to Date - Days, Hours, Minutes Until an Event</title>
+  <meta name="description" content="Count down the time remaining until a future date or event. See days, hours, minutes, and seconds left. Free online countdown calculator.">
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">T</span><span>Time &amp; Date Tools</span></a>
+      <nav class="nav" aria-label="Primary">
+        <a href="/">Home</a>
+        <a href="/about.html">About</a>
+        <a href="/contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    <div class="tool-layout">
+      <div class="tool-main">
+        <p class="breadcrumb"><a href="/">Home</a> / Countdown to Date</p>
+        <h1>Countdown to Date</h1>
+        <p class="lede">See how much time is left until a future date and time. The countdown updates live in your browser.</p>
+
+        <div class="panel">
+          <h2>Set a target date</h2>
+          <noscript><div class="noscript">JavaScript is required for this tool to work.</div></noscript>
+          <div class="row">
+            <div class="field">
+              <label for="target">Target date &amp; time</label>
+              <input type="datetime-local" id="target" step="1">
+              <span class="hint">Uses your local time.</span>
+            </div>
+            <div class="field">
+              <label for="label">Event name (optional)</label>
+              <input type="text" id="label" placeholder="e.g. New Year, Launch day">
+            </div>
+          </div>
+          <div class="actions">
+            <button class="btn btn-primary" id="btnStart" type="button">Start countdown</button>
+          </div>
+          <div id="err" class="error" aria-live="polite"></div>
+          <div class="result-box" aria-live="polite">
+            <div class="result-label" id="outLabel">Time remaining</div>
+            <div class="result-value" id="outMain">-</div>
+            <div class="result-grid">
+              <div class="result-item"><div class="k">Days</div><div class="v" id="outDays">-</div></div>
+              <div class="result-item"><div class="k">Hours</div><div class="v" id="outHours">-</div></div>
+              <div class="result-item"><div class="k">Minutes</div><div class="v" id="outMinutes">-</div></div>
+              <div class="result-item"><div class="k">Seconds</div><div class="v" id="outSeconds">-</div></div>
+            </div>
+            <div class="result-note" id="outNote"></div>
+          </div>
+        </div>
+
+        <div class="content">
+          <h2>How the countdown works</h2>
+          <p>Enter a target date and time in your local time. The tool calculates the difference between now and the target moment and updates every second while the page is open.</p>
+
+          <h2>Example</h2>
+          <ul>
+            <li>If today is <strong>2026-12-31</strong> and your target is <strong>2027-01-01 00:00:00</strong>, the countdown shows the time left until the new year in your local time.</li>
+          </ul>
+
+          <h2>Frequently asked questions</h2>
+          <div class="faq-item">
+            <h3>Does this use my time zone?</h3>
+            <p>Yes. The target time you enter is interpreted as your local time, and the countdown is based on your device's current time.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Will the countdown keep running if I close the page?</h3>
+            <p>No. The countdown runs in your browser. If you close or reload the page, you can enter the target again.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Can I count down to a date in another time zone?</h3>
+            <p>This page uses your local time. To convert a time between zones first, use the <a href="/tools/time-zone-converter/">Time Zone Converter</a>.</p>
+          </div>
+        </div>
+        <p class="muted" style="font-size:0.85rem;margin-top:20px;"><strong>Note:</strong> The countdown depends on your device's clock being accurate.</p>
+      </div>
+
+      <aside>
+        <div class="side-card">
+          <h2>Other time &amp; date tools</h2>
+          <ul>
+            <li><a href="/tools/days-between-dates/">Days Between Dates Calculator</a></li>
+            <li><a href="/tools/date-calculator/">Date Calculator</a></li>
+            <li><a href="/tools/time-duration-calculator/">Time Duration Calculator</a></li>
+            <li><a href="/tools/time-zone-converter/">Time Zone Converter</a></li>
+            <li><a href="/tools/age-calculator/">Age Calculator</a></li>
+            <li><a href="/tools/week-number-finder/">Week Number Finder</a></li>
+          </ul>
+        </div>
+        <div class="ad-slot">Ad space (add your ad code here after approval)</div>
+      </aside>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div><strong>Time &amp; Date Tools</strong><div class="footer-note">Free online calculators and converters.</div></div>
+        <div class="footer-links"><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy Policy</a><a href="/terms.html">Terms</a></div>
+      </div>
+      <div class="footer-note">&copy; 2026 Time &amp; Date Tools.</div>
+    </div>
+  </footer>
+  <script src="/assets/site.js"></script>
+  <script>
+    (function(){
+      let timer = null;
+      function getTarget() {
+        const v = $('target').value;
+        if (!v) return null;
+        const d = new Date(v);
+        return isNaN(d.getTime()) ? null : d;
+      }
+      function update() {
+        const target = getTarget();
+        if (!target) return;
+        const now = new Date();
+        let diff = target - now;
+        const label = $('label').value.trim();
+        setText('outLabel', label ? 'Time remaining until ' + label : 'Time remaining');
+        if (diff <= 0) {
+          setText('outMain', 'The time has arrived!');
+          setText('outDays','0'); setText('outHours','0'); setText('outMinutes','0'); setText('outSeconds','0');
+          setText('outNote', 'Target: ' + target.toLocaleString());
+          return;
+        }
+        const totalSeconds = Math.floor(diff / 1000);
+        const days = Math.floor(totalSeconds / 86400);
+        const hours = Math.floor((totalSeconds % 86400) / 3600);
+        const minutes = Math.floor((totalSeconds % 3600) / 60);
+        const seconds = totalSeconds % 60;
+        setText('outMain', days + 'd ' + pad(hours) + 'h ' + pad(minutes) + 'm ' + pad(seconds) + 's');
+        setText('outDays', days.toLocaleString('en-US'));
+        setText('outHours', String(hours));
+        setText('outMinutes', String(minutes));
+        setText('outSeconds', String(seconds));
+        setText('outNote', 'Target: ' + target.toLocaleString() + ' (your local time)');
+      }
+      function start() {
+        showError('err','');
+        const target = getTarget();
+        if (!target) { showError('err','Please select a valid target date and time.'); return; }
+        if (timer) clearInterval(timer);
+        update();
+        timer = setInterval(update, 1000);
+      }
+      $('btnStart').addEventListener('click', start);
+      // default: next New Year or 7 days from now
+      const now = new Date();
+      let def = new Date(now.getFullYear() + 1, 0, 1, 0, 0, 0);
+      if (def - now > 370 * 86400000) def = new Date(now.getTime() + 7 * 86400000);
+      $('target').value = def.getFullYear()+'-'+pad(def.getMonth()+1)+'-'+pad(def.getDate())+'T'+pad(def.getHours())+':'+pad(def.getMinutes())+':'+pad(def.getSeconds());
+      start();
+    })();
+  </script>
+</body>
+</html>

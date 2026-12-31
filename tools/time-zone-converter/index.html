@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Time Zone Converter - Convert Time Between Time Zones</title>
+  <meta name="description" content="Convert a date and time between time zones worldwide. Handles daylight saving time automatically. Free online time zone converter.">
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">T</span><span>Time &amp; Date Tools</span></a>
+      <nav class="nav" aria-label="Primary">
+        <a href="/">Home</a>
+        <a href="/about.html">About</a>
+        <a href="/contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    <div class="tool-layout">
+      <div class="tool-main">
+        <p class="breadcrumb"><a href="/">Home</a> / Time Zone Converter</p>
+        <h1>Time Zone Converter</h1>
+        <p class="lede">Convert a date and time from one time zone to another. Daylight saving time (DST) is handled automatically based on the selected date.</p>
+
+        <div class="panel">
+          <h2>Convert time</h2>
+          <noscript><div class="noscript">JavaScript is required for this tool to work.</div></noscript>
+          <div class="field">
+            <label for="dtInput">Date and time</label>
+            <input type="datetime-local" id="dtInput" step="60">
+          </div>
+          <div class="row">
+            <div class="field">
+              <label for="fromTz">From time zone</label>
+              <select id="fromTz"></select>
+            </div>
+            <div class="field">
+              <label for="toTz">To time zone</label>
+              <select id="toTz"></select>
+            </div>
+          </div>
+          <div class="actions">
+            <button class="btn btn-primary" id="btnConvert" type="button">Convert</button>
+            <button class="btn btn-secondary" id="btnSwap" type="button">Swap zones</button>
+            <button class="btn btn-secondary" id="btnNow" type="button">Use current time</button>
+          </div>
+          <div id="tzError" class="error" aria-live="polite"></div>
+          <div class="result-box" aria-live="polite">
+            <div class="result-label">Converted time</div>
+            <div class="result-value" id="outTime">-</div>
+            <div class="result-note" id="outDetail"></div>
+            <div class="result-note" id="outOffset"></div>
+            <div class="actions" style="margin-top:12px;">
+              <button class="btn btn-secondary btn-small" type="button" data-copy-target="outTime">Copy result</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="content">
+          <h2>How this time zone converter works</h2>
+          <p>Select a date and time, choose the source time zone and the target time zone, then click Convert. The tool uses your browser's time zone data (IANA time zones) to calculate the correct offset, including daylight saving time when it applies.</p>
+
+          <h2>Example</h2>
+          <ul>
+            <li><strong>2026-06-15 09:00</strong> in <code>America/New_York</code> = <strong>2026-06-15 20:00</strong> in <code>Asia/Ho_Chi_Minh</code> (during US daylight saving time).</li>
+          </ul>
+
+          <h2>Frequently asked questions</h2>
+          <div class="faq-item">
+            <h3>Does this handle daylight saving time (DST)?</h3>
+            <p>Yes. The conversion is based on the selected date, so DST rules are applied for that specific day.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Why do some time zones have half-hour or 45-minute offsets?</h3>
+            <p>Not all time zones are whole-hour offsets from UTC. For example, India is UTC+05:30 and Nepal is UTC+05:45.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Which time zone names are used?</h3>
+            <p>This tool uses IANA time zone names (like <code>Europe/London</code> or <code>Asia/Tokyo</code>), which are the standard identifiers used by most systems.</p>
+          </div>
+        </div>
+        <p class="muted" style="font-size:0.85rem;margin-top:20px;"><strong>Note:</strong> Time zone rules can change. Verify critical travel or scheduling times with an official source.</p>
+      </div>
+
+      <aside>
+        <div class="side-card">
+          <h2>Other time &amp; date tools</h2>
+          <ul>
+            <li><a href="/tools/utc-to-local-time/">UTC to Local Time Converter</a></li>
+            <li><a href="/tools/unix-timestamp-converter/">Unix Timestamp Converter</a></li>
+            <li><a href="/tools/time-duration-calculator/">Time Duration Calculator</a></li>
+            <li><a href="/tools/days-between-dates/">Days Between Dates Calculator</a></li>
+            <li><a href="/tools/date-calculator/">Date Calculator</a></li>
+            <li><a href="/tools/countdown-to-date/">Countdown to Date</a></li>
+          </ul>
+        </div>
+        <div class="ad-slot">Ad space (add your ad code here after approval)</div>
+      </aside>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div><strong>Time &amp; Date Tools</strong><div class="footer-note">Free online calculators and converters.</div></div>
+        <div class="footer-links"><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy Policy</a><a href="/terms.html">Terms</a></div>
+      </div>
+      <div class="footer-note">&copy; 2026 Time &amp; Date Tools.</div>
+    </div>
+  </footer>
+  <script src="/assets/site.js"></script>
+  <script>
+    (function(){
+      const fromSel = $('fromTz');
+      const toSel = $('toTz');
+      populateTimeZoneSelect(fromSel, Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC');
+      populateTimeZoneSelect(toSel, 'UTC');
+      if (fromSel.value === toSel.value) toSel.value = 'UTC';
+      if (fromSel.value === toSel.value) toSel.value = 'America/New_York';
+
+      function setNow() {
+        const d = new Date();
+        $('dtInput').value = d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+'T'+pad(d.getHours())+':'+pad(d.getMinutes());
+      }
+
+      function convert() {
+        showError('tzError','');
+        const v = $('dtInput').value;
+        if (!v) { showError('tzError','Please select a date and time.'); return; }
+        const [datePart, timePart] = v.split('T');
+        const [y,mo,da] = datePart.split('-').map(Number);
+        const [h,mi] = timePart.split(':').map(Number);
+        const fromTz = fromSel.value;
+        const toTz = toSel.value;
+        try {
+          const utcDate = zonedTimeToUtc({year:y,month:mo,day:da,hour:h,minute:mi,second:0}, fromTz);
+          const out = formatInTimeZone(utcDate, toTz, {weekday:'short', year:'numeric', month:'long', day:'2-digit', hour:'2-digit', minute:'2-digit', second:'2-digit', hour12:false, timeZoneName:'short'});
+          setText('outTime', out);
+          const fromOffset = getTimeZoneOffsetMinutes(utcDate, fromTz);
+          const toOffset = getTimeZoneOffsetMinutes(utcDate, toTz);
+          setText('outDetail', v.replace('T',' ') + ' in ' + fromTz + ' → ' + toTz);
+          setText('outOffset', 'Offset at this moment: ' + fromTz + ' (' + formatOffset(fromOffset) + ') · ' + toTz + ' (' + formatOffset(toOffset) + ')');
+        } catch (e) {
+          showError('tzError','Could not convert this time. Please check your inputs.');
+        }
+      }
+
+      $('btnConvert').addEventListener('click', convert);
+      $('btnNow').addEventListener('click', function(){ setNow(); convert(); });
+      $('btnSwap').addEventListener('click', function(){
+        const a = fromSel.value; fromSel.value = toSel.value; toSel.value = a; convert();
+      });
+
+      setNow();
+      convert();
+    })();
+  </script>
+</body>
+</html>

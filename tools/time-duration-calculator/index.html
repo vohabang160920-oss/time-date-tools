@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Time Duration Calculator - Hours &amp; Minutes Between Two Times</title>
+  <meta name="description" content="Calculate the duration between two times in hours, minutes, and seconds. Free online time duration calculator.">
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">T</span><span>Time &amp; Date Tools</span></a>
+      <nav class="nav" aria-label="Primary">
+        <a href="/">Home</a>
+        <a href="/about.html">About</a>
+        <a href="/contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    <div class="tool-layout">
+      <div class="tool-main">
+        <p class="breadcrumb"><a href="/">Home</a> / Time Duration Calculator</p>
+        <h1>Time Duration Calculator</h1>
+        <p class="lede">Calculate the time difference between two times. See the result in hours, minutes, seconds, and decimal hours.</p>
+
+        <div class="panel">
+          <h2>Calculate duration</h2>
+          <noscript><div class="noscript">JavaScript is required for this tool to work.</div></noscript>
+          <div class="row">
+            <div class="field">
+              <label for="startTime">Start time</label>
+              <input type="time" id="startTime" step="1" value="09:00:00">
+            </div>
+            <div class="field">
+              <label for="endTime">End time</label>
+              <input type="time" id="endTime" step="1" value="17:30:00">
+            </div>
+          </div>
+          <div class="field">
+            <label style="display:flex;gap:8px;align-items:flex-start;font-weight:500;">
+              <input type="checkbox" id="crossMidnight" style="width:auto;margin-top:4px;">
+              <span>End time is on the next day (crosses midnight)</span>
+            </label>
+          </div>
+          <div class="actions">
+            <button class="btn btn-primary" id="btnCalc" type="button">Calculate duration</button>
+          </div>
+          <div id="err" class="error" aria-live="polite"></div>
+          <div class="result-box" aria-live="polite">
+            <div class="result-label">Duration</div>
+            <div class="result-value" id="outMain">-</div>
+            <div class="result-grid">
+              <div class="result-item"><div class="k">Total hours</div><div class="v" id="outHours">-</div></div>
+              <div class="result-item"><div class="k">Total minutes</div><div class="v" id="outMinutes">-</div></div>
+              <div class="result-item"><div class="k">Total seconds</div><div class="v" id="outSeconds">-</div></div>
+              <div class="result-item"><div class="k">Decimal hours</div><div class="v" id="outDecimal">-</div></div>
+            </div>
+            <div class="actions" style="margin-top:12px;">
+              <button class="btn btn-secondary btn-small" type="button" data-copy-target="outMain">Copy result</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="content">
+          <h2>How to calculate time duration</h2>
+          <p>Enter a start time and an end time to see the difference. If the end time is earlier than the start time (for example, a night shift from 22:00 to 06:00), check “End time is on the next day.”</p>
+
+          <h2>Example</h2>
+          <ul>
+            <li><strong>09:00:00</strong> to <strong>17:30:00</strong> = <strong>8 hours 30 minutes</strong> (8.5 decimal hours).</li>
+            <li><strong>22:00:00</strong> to <strong>06:00:00</strong> (next day) = <strong>8 hours</strong>.</li>
+          </ul>
+
+          <h2>Frequently asked questions</h2>
+          <div class="faq-item">
+            <h3>Can this calculate durations over midnight?</h3>
+            <p>Yes. Check the “next day” option when the end time falls on the following day.</p>
+          </div>
+          <div class="faq-item">
+            <h3>What is decimal hours?</h3>
+            <p>Decimal hours express the duration as a single number of hours. For example, 1 hour 30 minutes = 1.5 hours. This is useful for timesheets and payroll.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Does this include dates?</h3>
+            <p>This tool compares times of day. For a difference between two full dates and times across days, use the <a href="/tools/days-between-dates/">Days Between Dates Calculator</a>.</p>
+          </div>
+        </div>
+        <p class="muted" style="font-size:0.85rem;margin-top:20px;"><strong>Note:</strong> Results are for general information.</p>
+      </div>
+
+      <aside>
+        <div class="side-card">
+          <h2>Other time &amp; date tools</h2>
+          <ul>
+            <li><a href="/tools/hours-to-minutes-seconds/">Hours to Minutes &amp; Seconds Converter</a></li>
+            <li><a href="/tools/12-24-hour-converter/">12/24 Hour Time Converter</a></li>
+            <li><a href="/tools/days-between-dates/">Days Between Dates Calculator</a></li>
+            <li><a href="/tools/time-zone-converter/">Time Zone Converter</a></li>
+            <li><a href="/tools/countdown-to-date/">Countdown to Date</a></li>
+            <li><a href="/tools/date-calculator/">Date Calculator</a></li>
+          </ul>
+        </div>
+        <div class="ad-slot">Ad space (add your ad code here after approval)</div>
+      </aside>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div><strong>Time &amp; Date Tools</strong><div class="footer-note">Free online calculators and converters.</div></div>
+        <div class="footer-links"><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy Policy</a><a href="/terms.html">Terms</a></div>
+      </div>
+      <div class="footer-note">&copy; 2026 Time &amp; Date Tools.</div>
+    </div>
+  </footer>
+  <script src="/assets/site.js"></script>
+  <script>
+    (function(){
+      function parseTime(v) {
+        if (!v) return null;
+        const parts = v.split(':').map(Number);
+        if (parts.length < 2) return null;
+        const h = parts[0], m = parts[1], s = parts[2] || 0;
+        if ([h,m,s].some(n => !Number.isFinite(n))) return null;
+        return h * 3600 + m * 60 + s;
+      }
+      function fmtDuration(totalSeconds) {
+        const h = Math.floor(totalSeconds / 3600);
+        const m = Math.floor((totalSeconds % 3600) / 60);
+        const s = totalSeconds % 60;
+        let out = [];
+        if (h) out.push(h + ' hour' + (h!==1?'s':''));
+        if (m || h) out.push(m + ' minute' + (m!==1?'s':''));
+        out.push(s + ' second' + (s!==1?'s':''));
+        return out.join(' ');
+      }
+      function calc() {
+        showError('err','');
+        const s1 = parseTime($('startTime').value);
+        const s2 = parseTime($('endTime').value);
+        if (s1 === null || s2 === null) { showError('err','Please enter both a start and end time.'); return; }
+        let diff = s2 - s1;
+        if (diff < 0) {
+          if ($('crossMidnight').checked) diff += 86400;
+          else { showError('err','End time is before start time. Check “next day” if it crosses midnight.'); return; }
+        }
+        setText('outMain', fmtDuration(diff));
+        setText('outHours', (diff/3600).toFixed(4).replace(/\.?0+$/,'') + ' h');
+        setText('outMinutes', (diff/60).toFixed(4).replace(/\.?0+$/,'') + ' min');
+        setText('outSeconds', diff.toLocaleString('en-US') + ' sec');
+        setText('outDecimal', (diff/3600).toFixed(4).replace(/\.?0+$/,'') + ' hours');
+      }
+      $('btnCalc').addEventListener('click', calc);
+      calc();
+    })();
+  </script>
+</body>
+</html>

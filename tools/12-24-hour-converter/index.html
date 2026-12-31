@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>12/24 Hour Time Converter - Convert AM/PM to 24-Hour Time</title>
+  <meta name="description" content="Convert time between 12-hour (AM/PM) and 24-hour clock formats. Free online 12 to 24 hour time converter.">
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">T</span><span>Time &amp; Date Tools</span></a>
+      <nav class="nav" aria-label="Primary">
+        <a href="/">Home</a>
+        <a href="/about.html">About</a>
+        <a href="/contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    <div class="tool-layout">
+      <div class="tool-main">
+        <p class="breadcrumb"><a href="/">Home</a> / 12/24 Hour Time Converter</p>
+        <h1>12/24 Hour Time Converter</h1>
+        <p class="lede">Convert time between the 12-hour clock (AM/PM) and the 24-hour clock (military time) format.</p>
+
+        <div class="panel">
+          <h2>Convert time format</h2>
+          <noscript><div class="noscript">JavaScript is required for this tool to work.</div></noscript>
+          <div class="row">
+            <div class="field">
+              <label for="hour">Hour</label>
+              <input type="number" id="hour" min="0" max="23" value="14" step="1">
+            </div>
+            <div class="field">
+              <label for="minute">Minute</label>
+              <input type="number" id="minute" min="0" max="59" value="30" step="1">
+            </div>
+          </div>
+          <div class="field">
+            <label for="mode">Input format</label>
+            <select id="mode">
+              <option value="24" selected>24-hour (00:00–23:59)</option>
+              <option value="12">12-hour (1:00–12:59 + AM/PM)</option>
+            </select>
+          </div>
+          <div class="field" id="ampmField" style="display:none;">
+            <label for="ampm">AM / PM</label>
+            <select id="ampm">
+              <option value="AM">AM</option>
+              <option value="PM" selected>PM</option>
+            </select>
+          </div>
+          <div class="actions">
+            <button class="btn btn-primary" id="btnCalc" type="button">Convert</button>
+          </div>
+          <div id="err" class="error" aria-live="polite"></div>
+          <div class="result-box" aria-live="polite">
+            <div class="result-label">Result</div>
+            <div class="result-grid">
+              <div class="result-item"><div class="k">24-hour format</div><div class="v" id="out24">-</div></div>
+              <div class="result-item"><div class="k">12-hour format</div><div class="v" id="out12">-</div></div>
+            </div>
+            <div class="actions" style="margin-top:12px;">
+              <button class="btn btn-secondary btn-small" type="button" data-copy-target="out24">Copy 24-hour</button>
+              <button class="btn btn-secondary btn-small" type="button" data-copy-target="out12">Copy 12-hour</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="content">
+          <h2>How 12-hour and 24-hour time work</h2>
+          <p>The <strong>24-hour clock</strong> runs from 00:00 to 23:59. The <strong>12-hour clock</strong> splits the day into AM (midnight to noon) and PM (noon to midnight), using hours 1–12.</p>
+          <ul>
+            <li><strong>00:00</strong> (24-hour) = <strong>12:00 AM</strong> (midnight)</li>
+            <li><strong>12:00</strong> (24-hour) = <strong>12:00 PM</strong> (noon)</li>
+            <li><strong>13:00</strong> (24-hour) = <strong>1:00 PM</strong></li>
+            <li><strong>23:59</strong> (24-hour) = <strong>11:59 PM</strong></li>
+          </ul>
+
+          <h2>Frequently asked questions</h2>
+          <div class="faq-item">
+            <h3>Is 12:00 AM noon or midnight?</h3>
+            <p>12:00 AM is midnight (the start of the day). 12:00 PM is noon. This is a common source of confusion, which is why the 24-hour format is often preferred in schedules.</p>
+          </div>
+          <div class="faq-item">
+            <h3>What is military time?</h3>
+            <p>“Military time” commonly refers to the 24-hour clock format (e.g., 14:30 instead of 2:30 PM).</p>
+          </div>
+          <div class="faq-item">
+            <h3>How do I convert PM times to 24-hour time?</h3>
+            <p>For PM times (except 12 PM), add 12 to the hour. For example, 3:45 PM becomes 15:45. For AM times, 12 AM becomes 00:00 and the rest stay the same.</p>
+          </div>
+        </div>
+        <p class="muted" style="font-size:0.85rem;margin-top:20px;"><strong>Note:</strong> This tool converts time formats only (no time zones).</p>
+      </div>
+
+      <aside>
+        <div class="side-card">
+          <h2>Other time &amp; date tools</h2>
+          <ul>
+            <li><a href="/tools/time-duration-calculator/">Time Duration Calculator</a></li>
+            <li><a href="/tools/hours-to-minutes-seconds/">Hours to Minutes &amp; Seconds Converter</a></li>
+            <li><a href="/tools/utc-to-local-time/">UTC to Local Time Converter</a></li>
+            <li><a href="/tools/time-zone-converter/">Time Zone Converter</a></li>
+            <li><a href="/tools/unix-timestamp-converter/">Unix Timestamp Converter</a></li>
+            <li><a href="/tools/countdown-to-date/">Countdown to Date</a></li>
+          </ul>
+        </div>
+        <div class="ad-slot">Ad space (add your ad code here after approval)</div>
+      </aside>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div><strong>Time &amp; Date Tools</strong><div class="footer-note">Free online calculators and converters.</div></div>
+        <div class="footer-links"><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy Policy</a><a href="/terms.html">Terms</a></div>
+      </div>
+      <div class="footer-note">&copy; 2026 Time &amp; Date Tools.</div>
+    </div>
+  </footer>
+  <script src="/assets/site.js"></script>
+  <script>
+    (function(){
+      const mode = $('mode');
+      const ampmField = $('ampmField');
+      const hourInput = $('hour');
+
+      function syncMode() {
+        const is12 = mode.value === '12';
+        ampmField.style.display = is12 ? 'block' : 'none';
+        hourInput.min = is12 ? '1' : '0';
+        hourInput.max = is12 ? '12' : '23';
+        if (is12) {
+          if (Number(hourInput.value) > 12) hourInput.value = 12;
+          if (Number(hourInput.value) < 1) hourInput.value = 12;
+        }
+      }
+
+      function calc() {
+        showError('err','');
+        const h = Number(hourInput.value);
+        const m = Number($('minute').value);
+        if (!Number.isInteger(h) || !Number.isInteger(m)) { showError('err','Please enter valid hour and minute values.'); return; }
+        let hour24;
+        if (mode.value === '24') {
+          if (h < 0 || h > 23 || m < 0 || m > 59) { showError('err','Please enter a valid 24-hour time (0-23 hours, 0-59 minutes).'); return; }
+          hour24 = h;
+        } else {
+          if (h < 1 || h > 12 || m < 0 || m > 59) { showError('err','Please enter a valid 12-hour time (1-12 hours, 0-59 minutes).'); return; }
+          const ap = $('ampm').value;
+          hour24 = h % 12;
+          if (ap === 'PM') hour24 += 12;
+        }
+        const hour12 = ((hour24 + 11) % 12) + 1;
+        const apOut = hour24 < 12 ? 'AM' : 'PM';
+        setText('out24', pad(hour24) + ':' + pad(m));
+        setText('out12', hour12 + ':' + pad(m) + ' ' + apOut);
+      }
+
+      mode.addEventListener('change', function(){ syncMode(); calc(); });
+      ['hour','minute','ampm'].forEach(id => $(id).addEventListener('input', calc));
+      syncMode();
+      calc();
+    })();
+  </script>
+</body>
+</html>
