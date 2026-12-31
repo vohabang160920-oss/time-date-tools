@@ -154,3 +154,15 @@ function initCopyButtons() {
 }
 
 document.addEventListener('DOMContentLoaded', initCopyButtons);
+
+
+// Theme + homepage search
+document.addEventListener('DOMContentLoaded',()=>{
+ const saved=localStorage.getItem('tdtools-theme');
+ if(saved)document.documentElement.dataset.theme=saved;
+ else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark';
+ const nav=document.querySelector('.nav');
+ if(nav){const b=document.createElement('button');b.className='theme-toggle';b.textContent='Dark / Light';b.onclick=()=>{const next=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=next;localStorage.setItem('tdtools-theme',next)};nav.appendChild(b)}
+ const search=document.getElementById('tool-search');
+ if(search)search.addEventListener('input',()=>{const q=search.value.toLowerCase();document.querySelectorAll('.card').forEach(c=>c.style.display=c.textContent.toLowerCase().includes(q)?'':'none')});
+});
