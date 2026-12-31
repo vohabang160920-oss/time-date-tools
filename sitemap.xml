@@ -1,20 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://example.com/</loc></url>
-  <url><loc>https://example.com/about.html</loc></url>
-  <url><loc>https://example.com/contact.html</loc></url>
-  <url><loc>https://example.com/privacy.html</loc></url>
-  <url><loc>https://example.com/terms.html</loc></url>
-  <url><loc>https://example.com/tools/unix-timestamp-converter/</loc></url>
-  <url><loc>https://example.com/tools/time-zone-converter/</loc></url>
-  <url><loc>https://example.com/tools/days-between-dates/</loc></url>
-  <url><loc>https://example.com/tools/date-calculator/</loc></url>
-  <url><loc>https://example.com/tools/age-calculator/</loc></url>
-  <url><loc>https://example.com/tools/week-number-finder/</loc></url>
-  <url><loc>https://example.com/tools/countdown-to-date/</loc></url>
-  <url><loc>https://example.com/tools/time-duration-calculator/</loc></url>
-  <url><loc>https://example.com/tools/business-days-calculator/</loc></url>
-  <url><loc>https://example.com/tools/utc-to-local-time/</loc></url>
-  <url><loc>https://example.com/tools/hours-to-minutes-seconds/</loc></url>
-  <url><loc>https://example.com/tools/12-24-hour-converter/</loc></url>
+<url><loc>https://tdtools.pages.dev/about.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://tdtools.pages.dev/contact.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://tdtools.pages.dev/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+<url><loc>https://tdtools.pages.dev/privacy.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://tdtools.pages.dev/terms.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://tdtools.pages.dev/tools/12-24-hour-converter/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://tdtools.pages.dev/tools/age-calculator/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://tdtools.pages.dev/tools/business-days-calculator/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://tdtools.pages.dev/tools/countdown-to-date/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://tdtools.pages.dev/tools/date-calculator/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://tdtools.pages.dev/tools/days-between-dates/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://tdtools.pages.dev/tools/hours-to-minutes-seconds/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://tdtools.pages.dev/tools/time-duration-calculator/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://tdtools.pages.dev/tools/time-zone-converter/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://tdtools.pages.dev/tools/unix-timestamp-converter/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://tdtools.pages.dev/tools/utc-to-local-time/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://tdtools.pages.dev/tools/week-number-finder/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
 </urlset>
