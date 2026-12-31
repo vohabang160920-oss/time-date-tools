@@ -264,6 +264,6 @@ html[data-theme=dark] .content p,html[data-theme=dark] .content ul,html[data-the
 
 /* Professional SEO refresh */ .brand-mark{box-shadow:0 10px 25px rgba(26,115,168,.35)} .card h3 a{color:var(--text)} .btn,.card,.panel{border-radius:18px} .hero p{font-size:1.15rem} .section-title{font-size:1.8rem} img{max-width:100%;height:auto}
 
-.brand-logo{width:42px;height:42px;border-radius:12px;object-fit:cover}.hero-image{width:100%;max-width:980px;height:auto;border-radius:28px;margin:28px auto;display:block;box-shadow:0 24px 70px rgba(0,0,0,.18)}
+.brand-logo{width:42px;height:42px;border-radius:12px;object-fit:cover}.hero-image{width:min(88%,560px);height:auto;aspect-ratio:16/7;object-fit:cover;border-radius:22px;margin:18px auto;display:block;box-shadow:0 16px 45px rgba(0,0,0,.16)}
 
 .live-clock{display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap;margin:22px auto;padding:16px 22px;max-width:760px;border-radius:20px;background:var(--surface);box-shadow:var(--shadow)}.live-clock strong{font-size:2rem}
