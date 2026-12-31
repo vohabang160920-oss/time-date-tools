@@ -263,3 +263,5 @@ html[data-theme=dark] .content p,html[data-theme=dark] .content ul,html[data-the
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 
 /* Professional SEO refresh */ .brand-mark{box-shadow:0 10px 25px rgba(26,115,168,.35)} .card h3 a{color:var(--text)} .btn,.card,.panel{border-radius:18px} .hero p{font-size:1.15rem} .section-title{font-size:1.8rem} img{max-width:100%;height:auto}
+
+.brand-logo{width:42px;height:42px;border-radius:12px;object-fit:cover}.hero-image{width:100%;max-width:980px;height:auto;border-radius:28px;margin:28px auto;display:block;box-shadow:0 24px 70px rgba(0,0,0,.18)}
